@@ -54,12 +54,14 @@ public class ReservationController {
     }
 
     @GetMapping("/afficherParDateDebutApres/{date}")
-    public List<Reservation> afficherReservationsParDateDebutApres(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+    public List<Reservation> afficherReservationsParDateDebutApres(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                                                                       LocalDate date) {
         return reservationService.retournerReservationsParDateDebutApres(date);
     }
 
     @GetMapping("/afficherParDateFinAvant/{date}")
-    public List<Reservation> afficherReservationsParDateFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+    public List<Reservation> afficherReservationsParDateFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                                                                     LocalDate date) {
         return reservationService.retournerReservationsParDateFinAvant(date);
     }
 

@@ -41,13 +41,12 @@ public class IReservationServiceImp implements IReservationService {
 
     @Override
     public List<Reservation> retournerReservationsParDateDebutApres(LocalDate date) {
-        return reservationRepository.findByDateDebutAfter(date);
-
+        return reservationRepository.rechercherParDateDebutApres(date);
     }
 
     @Override
     public List<Reservation> retournerReservationsParDateFinAvant(LocalDate date) {
-        return reservationRepository.findByDateFinBefore(date);
+        return reservationRepository.rechercherParDateFinAvant(date);
 
     }
 }

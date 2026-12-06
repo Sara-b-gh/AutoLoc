@@ -3,7 +3,9 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
+import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,11 +15,19 @@ import java.util.List;
 public class IMaintenanceServiceImp implements IMaintenanceService{
 
     private final MaintenanceRepository maintenanceRepository;
+    private final VehiculeRepository vehiculeRepository;
     @Override
     public Maintenance ajouterMaintenance(Maintenance maintenance) {
+
+        if (maintenance.getVehicule() != null) {
+            Vehicule vehicule = vehiculeRepository
+                    .getReferenceById(maintenance.getVehicule().getIdVehicule());
+
+            maintenance.setVehicule(vehicule);
+        }
+
         return maintenanceRepository.save(maintenance);
     }
-
     @Override
     public Maintenance modifierMaintenance(Maintenance maintenance) {
         return maintenanceRepository.save(maintenance);
@@ -41,7 +51,6 @@ public class IMaintenanceServiceImp implements IMaintenanceService{
 
     @Override
     public List<Maintenance> retournerMaintenancesEntreDeuxDates(LocalDate dateDebut, LocalDate dateFin) {
-        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
-
+        return maintenanceRepository.rechercherEntreDeuxDates(dateDebut, dateFin);
     }
 }

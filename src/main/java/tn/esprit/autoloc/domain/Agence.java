@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,9 +33,11 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence",fetch = FetchType.LAZY)
-    List<Employe> ep = new ArrayList<>();
+    @JsonIgnore
+    private List<Employe> ep = new ArrayList<>();
 
     @OneToMany(mappedBy = "agence",fetch = FetchType.LAZY)
-    List<Vehicule> vehicules = new ArrayList<>();
+    @JsonIgnore
+    private List<Vehicule> vehicules = new ArrayList<>();
 
 }

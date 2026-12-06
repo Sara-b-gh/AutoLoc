@@ -74,70 +74,69 @@ public class IVehiculeServiceImp implements IVehiculeService{
 
     @Override
     public List<Vehicule> retournerVehiculesParMarque(String m) {
-        return vehiculeRepository.findByMarque(m);
+        return vehiculeRepository.rechercherParMarque(m);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParCategorie(CategorieVehicule categorie) {
-        return vehiculeRepository.findByCategorie(categorie);
+        return vehiculeRepository.rechercherParCategorie(categorie);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParStatut(StatutVehicule statut) {
-        return vehiculeRepository.findByStatut(statut);
+        return vehiculeRepository.rechercherParStatut(statut);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParMarqueContenant(String marque) {
-        return vehiculeRepository.findByMarqueContaining(marque);
+        return vehiculeRepository.rechercherParMarqueContenant(marque);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParModeleCommencantPar(String modele) {
-        return vehiculeRepository.findByModeleStartingWith(modele);
+        return vehiculeRepository.rechercherParModeleCommencantPar(modele);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParTarifSuperieur(BigDecimal tarif) {
-        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+        return vehiculeRepository.rechercherParTarifSuperieur(tarif);
 
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParTarifInferieur(BigDecimal tarif) {
-        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+        return vehiculeRepository.rechercherParTarifInferieur(tarif);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParTarifSuperieurOuEgal(BigDecimal tarif) {
-        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+        return vehiculeRepository.rechercherParTarifSuperieurOuEgal(tarif);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParMarqueEtStatut(String marque, StatutVehicule statut) {
-        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
-
+        return vehiculeRepository.rechercherParMarqueEtStatut(marque, statut);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParCategories(List<CategorieVehicule> categories) {
-        return vehiculeRepository.findByCategorieIn(categories);
+        return vehiculeRepository.rechercherParCategories(categories);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParMarqueEtTarifInferieur(String marque, BigDecimal tarif) {
-        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+        return vehiculeRepository.rechercherParMarqueEtTarifInferieur(marque, tarif);
 
     }
 
     @Override
     public List<Vehicule> retournerVehiculesDisponiblesParTarifCroissant() {
-        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+        return vehiculeRepository.rechercherVehiculesDisponiblesTriesParTarif(StatutVehicule.DISPONIBLE);
     }
 
     @Override
     public List<Vehicule> retournerVehiculesParTarifDecroissant() {
-        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+        return vehiculeRepository.rechercherVehiculesTriesParTarifDecroissant();
     }
 
     @Scheduled(fixedRate = 60000,initialDelay = 5000)

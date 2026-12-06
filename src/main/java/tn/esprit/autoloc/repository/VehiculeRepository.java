@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
@@ -11,18 +13,54 @@ import java.util.List;
 
 @Repository
 public interface VehiculeRepository extends JpaRepository<Vehicule ,Long> {
-    List<Vehicule> findByMarque(String marque);
-    /* SELECT * FROM vehicule WHERE marque = ? */
-    List<Vehicule> findByCategorie(CategorieVehicule categorie);
-    List<Vehicule> findByStatut(StatutVehicule statut);
-    List<Vehicule> findByMarqueContaining(String marque);
-    List<Vehicule> findByModeleStartingWith(String modele);
-    List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
-    List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
-    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
-    List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
-    List<Vehicule> findByCategorieIn(List<CategorieVehicule> categories);
-    List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
-    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
-    List<Vehicule> findAllByOrderByTarifJournalierDesc();
-}
+    @Query("SELECT v FROM Vehicule v WHERE v.marque = :marque")
+    List<Vehicule> rechercherParMarque(@Param("marque") String marque);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.categorie = :categorie")
+    List<Vehicule> rechercherParCategorie(
+            @Param("categorie") CategorieVehicule categorie);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.statut = :statut")
+    List<Vehicule> rechercherParStatut(
+            @Param("statut") StatutVehicule statut);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.marque LIKE %:marque%")
+    List<Vehicule> rechercherParMarqueContenant(
+            @Param("marque") String marque);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.modele LIKE :modele%")
+    List<Vehicule> rechercherParModeleCommencantPar(
+            @Param("modele") String modele);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.tarifJournalier > :tarif")
+    List<Vehicule> rechercherParTarifSuperieur(
+            @Param("tarif") BigDecimal tarif);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.tarifJournalier < :tarif")
+    List<Vehicule> rechercherParTarifInferieur(
+            @Param("tarif") BigDecimal tarif);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.tarifJournalier >= :tarif")
+    List<Vehicule> rechercherParTarifSuperieurOuEgal(
+            @Param("tarif") BigDecimal tarif);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.marque = :marque AND v.statut = :statut")
+    List<Vehicule> rechercherParMarqueEtStatut(
+            @Param("marque") String marque,
+            @Param("statut") StatutVehicule statut);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.categorie IN :categories")
+    List<Vehicule> rechercherParCategories(
+            @Param("categories") List<CategorieVehicule> categories);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.marque = :marque AND v.tarifJournalier < :tarif")
+    List<Vehicule> rechercherParMarqueEtTarifInferieur(
+            @Param("marque") String marque,
+            @Param("tarif") BigDecimal tarif);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.statut = :statut ORDER BY v.tarifJournalier ASC")
+    List<Vehicule> rechercherVehiculesDisponiblesTriesParTarif(
+            @Param("statut") StatutVehicule statut);
+
+    @Query("SELECT v FROM Vehicule v ORDER BY v.tarifJournalier DESC")
+    List<Vehicule> rechercherVehiculesTriesParTarifDecroissant();}

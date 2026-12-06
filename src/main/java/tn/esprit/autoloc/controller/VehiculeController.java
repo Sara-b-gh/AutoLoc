@@ -86,6 +86,7 @@ public class VehiculeController {
     public List<Vehicule> afficherVehiculesParMarqueContenant(@PathVariable String marque) {
         return vehiculeService.retournerVehiculesParMarqueContenant(marque);
     }
+
     @GetMapping("/afficherParModeleCommencantPar/{modele}")
     public List<Vehicule> afficherVehiculesParModeleCommencantPar(@PathVariable String modele) {
         return vehiculeService.retournerVehiculesParModeleCommencantPar(modele);
@@ -107,7 +108,8 @@ public class VehiculeController {
     }
 
     @GetMapping("/afficherParMarqueEtStatut/{marque}/{statut}")
-    public List<Vehicule> afficherVehiculesParMarqueEtStatut(@PathVariable String marque, @PathVariable StatutVehicule statut) {
+    public List<Vehicule> afficherVehiculesParMarqueEtStatut(@PathVariable String marque,
+                                                             @PathVariable StatutVehicule statut) {
         return vehiculeService.retournerVehiculesParMarqueEtStatut(marque, statut);
     }
 
